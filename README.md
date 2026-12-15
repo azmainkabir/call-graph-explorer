@@ -13,10 +13,6 @@ A Grafana panel for exploring very large function call graphs with [vis-network]
 | ![Find function](src/img/screenshot-search.png)     | ![Callers view](src/img/screenshot-callers.png)                          |
 | Find any function by name.                          | Callers view: who calls a function.                                      |
 
-![One million calls in a radial layout](src/img/screenshot-stress.png)
-
-One million synthetic calls, indexed in a Web Worker and shown in the radial layout.
-
 ## Development
 
 Requirements: Node.js 24 or later, and Docker.
