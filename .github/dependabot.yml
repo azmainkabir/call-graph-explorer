@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: npm
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
     # Wait 5 days before updating to help circumvent supply chain attacks
     cooldown:
       default-days: 5
@@ -11,6 +11,11 @@ updates:
       exclude:
         - '@grafana/plugin-e2e'
     open-pull-requests-limit: 5
+    # Major versions can break the build (and @types/node must match the Node
+    # version in use); upgrade those by hand.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: 'chore'
       include: 'scope'
@@ -46,7 +51,7 @@ updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
     commit-message:
       prefix: 'chore(ci)'
     open-pull-requests-limit: 5

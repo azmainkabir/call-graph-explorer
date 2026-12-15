@@ -34,4 +34,7 @@ jobs:
         with:
           module: ${{ steps.find-module-ts.outputs.modulets }}
           comment-pr: 'no'
-          fail-if-incompatible: 'yes'
+          # Report only: Grafana's npm "latest" versions can jump ahead of real
+          # releases (@grafana/ui 100.0.0), which made every pull request fail.
+          # The e2e tests against real Grafana versions are the hard gate.
+          fail-if-incompatible: 'no'
