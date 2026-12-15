@@ -12,7 +12,7 @@
 
 import React, { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { css, cx } from '@emotion/css';
-import { colorManipulator, DataFrame, GrafanaTheme2 } from '@grafana/data';
+import { DataFrame, GrafanaTheme2 } from '@grafana/data';
 import {
   Badge,
   Button,
@@ -37,7 +37,7 @@ import {
   searchFunctions,
 } from '../engine/explore';
 import { PanelOptions } from '../types';
-import { colorFromName, formatCount, formatDuration, middleEllipsis, moduleOf } from '../utils';
+import { colorFromName, formatCount, formatDuration, middleEllipsis, mixColors, moduleOf } from '../utils';
 import { CanvasNode, NetworkCanvas } from './NetworkCanvas';
 import { EdgeTip, FunctionTip, TipCard } from './Tooltips';
 import { leafCount, LayoutId, LayoutItem, LayoutOptions, treeLayout } from '../engine/layout';
@@ -83,7 +83,6 @@ interface VisData {
   direction: LayoutOptions['direction'];
 }
 const pathKey = (path: string[]) => JSON.stringify(path);
-const tint = (c: string, a = 0.22) => colorManipulator.alpha(c, a);
 
 export const CallGraphExplorer = ({ input, frame, levelNames, options, width, height }: Props) => {
   const theme = useTheme2();
@@ -311,6 +310,7 @@ export const CallGraphExplorer = ({ input, frame, levelNames, options, width, he
   const labelBg = theme.colors.background.primary;
   // Outline-only circles: the inside matches the panel, a faint tint shows on hover/selection.
   const fill = theme.colors.background.primary;
+  const tint = useCallback((c: string, a = 0.22) => mixColors(fill, c, a), [fill]);
   const colorOf = useCallback(
     (name: string) => colorFromName(options.colorMode === 'module' ? moduleOf(name) : name, theme.isDark ? 62 : 42),
     [options.colorMode, theme.isDark]
@@ -328,8 +328,8 @@ export const CallGraphExplorer = ({ input, frame, levelNames, options, width, he
       lock?: LayoutOptions['direction']
     ): { direction: LayoutOptions['direction']; pos: Map<LayoutId, { x: number; y: number }> } => {
       const presets: Record<LayoutOptions['direction'], LayoutOptions> = {
-        UD: { direction: 'UD', levelSeparation: 120, nodeSpacing: 125 },
-        LR: { direction: 'LR', levelSeparation: 240, nodeSpacing: 84 },
+        UD: { direction: 'UD', levelSeparation: 145, nodeSpacing: 155 },
+        LR: { direction: 'LR', levelSeparation: 240, nodeSpacing: 115 },
         radial: { direction: 'radial', levelSeparation: 200, nodeSpacing: 70 },
       };
       const candidates: Array<LayoutOptions['direction']> = lock
@@ -372,7 +372,7 @@ export const CallGraphExplorer = ({ input, frame, levelNames, options, width, he
       return { nodes: [], edges: [], direction: 'UD' };
     }
     const ix = current.index;
-    const callWord = current.direction === 'callees' ? 'callees' : 'callers';
+    const callWord = current.direction === 'callees' ? 'callee' : 'caller';
     const items: LayoutItem[] = result.functions.map((f) => ({
       id: f.id,
       parent: f.parent >= 0 ? f.parent : undefined,
@@ -394,7 +394,7 @@ export const CallGraphExplorer = ({ input, frame, levelNames, options, width, he
         x: p.x,
         y: p.y,
         anchor: f.parent >= 0 ? f.parent : undefined,
-        label: twoLineLabel(name) + (hidden ? `\n▸ ${formatCount(hidden)} ${callWord}` : ''),
+        label: twoLineLabel(name) + (hidden ? `\n▸ ${formatCount(hidden)} ${callWord}${hidden === 1 ? '' : 's'}` : ''),
         shape: 'dot',
         size: 9 + (13 * Math.log1p(ix.callsIn[f.id])) / maxIn,
         borderWidth: f.isRoot ? 3.5 : 2.5,
@@ -467,7 +467,7 @@ export const CallGraphExplorer = ({ input, frame, levelNames, options, width, he
         };
       });
     return { nodes, edges, direction };
-  }, [current, result, colorOf, options.showEdgeLabels, theme, textColor, fontFace, labelBg, fill, arrange]);
+  }, [current, result, colorOf, options.showEdgeLabels, theme, textColor, fontFace, labelBg, fill, tint, arrange]);
 
   const levelData = useMemo((): VisData => {
     if (showGraph) {
@@ -564,6 +564,7 @@ export const CallGraphExplorer = ({ input, frame, levelNames, options, width, he
     return { nodes, edges, direction };
   }, [
     showGraph,
+    tint,
     levelResult,
     effectivePath,
     levelNames,
@@ -733,12 +734,15 @@ export const CallGraphExplorer = ({ input, frame, levelNames, options, width, he
                 forceDirection: data.direction === 'LR' ? 'horizontal' : 'vertical',
                 roundness: 0.45,
               },
+        // Upright call counts on a small backdrop read better than text
+        // rotated along curved edges.
         font: {
           color: theme.colors.text.secondary,
+          face: theme.typography.fontFamily,
           size: 11,
-          strokeWidth: 3,
-          strokeColor: theme.colors.background.primary,
-          align: 'middle',
+          strokeWidth: 0,
+          background: theme.colors.background.primary,
+          align: 'horizontal',
         },
         selectionWidth: 1.5,
         hoverWidth: 0.5,

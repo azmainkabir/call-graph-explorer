@@ -2,6 +2,21 @@
 
 A Grafana panel for exploring very large function call graphs with [vis-network](https://github.com/visjs/vis-network). User documentation is in [src/README.md](src/README.md).
 
+## Screenshots
+
+![Call graph of a camera app, three levels deep](src/img/screenshot-callgraph.png)
+
+|                                                     |                                                                          |
+| --------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Drill-down levels](src/img/screenshot-levels.png) | ![Hover card on a slow callee](src/img/screenshot-hotspot.png)           |
+| Drill down from tasks to rounds to the call graph.  | Hover a function: call counts, time, and its share of the caller's time. |
+| ![Find function](src/img/screenshot-search.png)     | ![Callers view](src/img/screenshot-callers.png)                          |
+| Find any function by name.                          | Callers view: who calls a function.                                      |
+
+![One million calls in a radial layout](src/img/screenshot-stress.png)
+
+One million synthetic calls, indexed in a Web Worker and shown in the radial layout.
+
 ## Development
 
 Requirements: Node.js 24 or later, and Docker.

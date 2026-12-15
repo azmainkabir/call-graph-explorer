@@ -27,12 +27,24 @@
     "links": [],
     "screenshots": [
       {
-        "name": "Call graph",
+        "name": "Call graph overview",
         "path": "img/screenshot-callgraph.png"
       },
       {
-        "name": "Search with call chain",
+        "name": "Hot path with hover card",
+        "path": "img/screenshot-hotspot.png"
+      },
+      {
+        "name": "Function search",
         "path": "img/screenshot-search.png"
+      },
+      {
+        "name": "Callers view",
+        "path": "img/screenshot-callers.png"
+      },
+      {
+        "name": "Task levels",
+        "path": "img/screenshot-levels.png"
       },
       {
         "name": "One million calls, radial layout",

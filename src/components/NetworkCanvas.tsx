@@ -125,12 +125,18 @@ function fitTo(net: Network, nodes: Node[], width: number, height: number, anima
   if (!Number.isFinite(minX) || width <= 0 || height <= 0) {
     return;
   }
-  // Room for dots and their labels around the outermost positions.
+  // Room for dots and their labels around the outermost positions, in screen
+  // pixels. Labels hang below the dots, and the hint line sits at the bottom.
   const padX = 120;
-  const padY = 70;
-  const scale = Math.min(1.2, width / (maxX - minX + 2 * padX), height / (maxY - minY + 2 * padY));
+  const padTop = 50;
+  const padBottom = 140;
+  const scale = Math.min(
+    1.2,
+    (width - 2 * padX) / Math.max(1, maxX - minX),
+    (height - padTop - padBottom) / Math.max(1, maxY - minY)
+  );
   net.moveTo({
-    position: { x: (minX + maxX) / 2, y: (minY + maxY) / 2 + 10 },
+    position: { x: (minX + maxX) / 2, y: (minY + maxY) / 2 + (padBottom - padTop) / 2 / scale },
     scale,
     animation: animate ? { duration: ANIMATE_MS, easingFunction: 'easeInOutQuad' } : false,
   });
@@ -213,20 +219,22 @@ function reveal(net: Network, items: Array<Node | undefined>, width: number, hei
   if (!Number.isFinite(minX) || width <= 0 || height <= 0) {
     return;
   }
-  // Room for the dots and their labels, in screen pixels.
-  const padX = 90;
-  const padY = 60;
+  // Room for the dots and their labels (which hang below the dot), in screen pixels.
+  const padX = 100;
+  const padTop = 50;
+  const padBottom = 140;
   const scale = Math.min(
     net.getScale(),
     (width - 2 * padX) / Math.max(1, maxX - minX),
-    (height - 2 * padY) / Math.max(1, maxY - minY)
+    (height - padTop - padBottom) / Math.max(1, maxY - minY)
   );
-  const halfW = width / 2 / scale - padX / scale;
-  const halfH = height / 2 / scale - padY / scale;
+  // The view centre must keep [min - pad, max + pad] on screen on each axis.
+  const halfW = width / 2 / scale;
+  const halfH = height / 2 / scale;
   const c = net.getViewPosition();
   const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
-  const x = clamp(c.x, maxX - halfW, minX + halfW);
-  const y = clamp(c.y, maxY - halfH, minY + halfH);
+  const x = clamp(c.x, maxX + padX / scale - halfW, minX - padX / scale + halfW);
+  const y = clamp(c.y, maxY + padBottom / scale - halfH, minY - padTop / scale + halfH);
   if (Math.abs(x - c.x) < 1 && Math.abs(y - c.y) < 1 && scale === net.getScale()) {
     return;
   }

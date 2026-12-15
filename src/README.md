@@ -19,7 +19,12 @@ Explore function call graphs of any size in Grafana. Drill down to the task you 
 4. **Switch direction.** **Callees** shows what functions call (top-down). **Callers** shows who calls a function (bottom-up). With no function selected, Callers starts at the most-called functions.
 5. **Inspect.** Click a function to see its call counts, time and any extra fields. The details pane has buttons to focus on its callees or callers, or to expand it.
 
-![Search with call chain](img/screenshot-search.png)
+|                                                                           |                                                                                       |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| ![Drill-down levels: one node per task](img/screenshot-levels.png)        | ![Hover card on a slow callee](img/screenshot-hotspot.png)                            |
+| **Drill down.** One node per task; click one to go a level deeper.        | **Hover.** The share bar shows `NoiseReduction` taking 97% of its caller's call time. |
+| ![Find function list](img/screenshot-search.png)                          | ![Callers view of mem.Pool.alloc](img/screenshot-callers.png)                         |
+| **Find.** Type part of a name; matches are listed with their call counts. | **Callers.** Who calls `mem.Pool.alloc`, bottom-up.                                   |
 
 ## Built for very large call graphs
 

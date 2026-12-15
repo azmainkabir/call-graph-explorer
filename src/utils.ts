@@ -112,3 +112,31 @@ export function guessField(
   const strings = frame.fields.filter((f) => f.type === FieldType.string);
   return strings.find((f) => candidates.includes(f.name.toLowerCase()))?.name;
 }
+
+let colorCtx: CanvasRenderingContext2D | null | undefined;
+/** Any CSS colour as [r, g, b], normalised by a canvas (handles hex, rgb() and hsl()). */
+function toRgb(color: string): number[] {
+  if (colorCtx === undefined) {
+    colorCtx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+  }
+  if (!colorCtx) {
+    return [0, 0, 0];
+  }
+  colorCtx.fillStyle = '#000';
+  colorCtx.fillStyle = color;
+  const s = String(colorCtx.fillStyle);
+  if (s.startsWith('#')) {
+    return [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+  }
+  return (s.match(/[\d.]+/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
+}
+
+/**
+ * `over` laid on `base` with opacity `amount`, as an opaque colour. Node fills
+ * must be opaque, or the edges drawn underneath show through the circle.
+ */
+export function mixColors(base: string, over: string, amount: number): string {
+  const b = toRgb(base);
+  const o = toRgb(over);
+  return `rgb(${b.map((v, i) => Math.round(v + (o[i] - v) * amount)).join(', ')})`;
+}
