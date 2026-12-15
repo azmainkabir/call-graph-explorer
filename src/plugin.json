@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Call Graph Explorer",
+  "id": "myorg-callgraphexplorer-panel",
+  "info": {
+    "keywords": [
+      "call graph",
+      "callgraph",
+      "function calls",
+      "profiling",
+      "tracing",
+      "debugging",
+      "network",
+      "graph",
+      "vis.js",
+      "drill down"
+    ],
+    "description": "Explore function call graphs of any size: drill down by task, expand callees or callers level by level, and search millions of calls.",
+    "author": {
+      "name": "Azmain Kabir"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [
+      {
+        "name": "Call graph",
+        "path": "img/screenshot-callgraph.png"
+      },
+      {
+        "name": "Search with call chain",
+        "path": "img/screenshot-search.png"
+      },
+      {
+        "name": "One million calls, radial layout",
+        "path": "img/screenshot-stress.png"
+      }
+    ],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: 'call-graph-explorer'
+    type: file
+    # Let admins edit, save and delete the demo dashboard from the Grafana UI.
+    allowUiUpdates: true
+    disableDeletion: false
+    options:
+      path: /etc/grafana/provisioning/dashboards

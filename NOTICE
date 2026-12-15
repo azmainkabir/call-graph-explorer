@@ -1,0 +1,16 @@
+Call Graph Explorer
+Copyright 2026 Azmain Kabir
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product bundles vis-network 9.1.13 (https://github.com/visjs/vis-network),
+standalone build, Copyright (c) 2011-2017 Almende B.V. and (c) 2017-2019 visjs
+contributors, dual licensed under the Apache License, Version 2.0 and the MIT
+License; it is used here under the Apache License, Version 2.0. The standalone
+build includes vis-data and vis-util from the same authors under the same terms.
+
+The vis-network bundle includes Hammer.JS 2.0.17-rc (https://github.com/naver/hammer.js),
+Copyright (c) hammerjs, licensed under the MIT License.
+
+React, Emotion and the @grafana/* packages are provided by Grafana at runtime
+and are not bundled.

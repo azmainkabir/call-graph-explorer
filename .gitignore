@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output and packaged plugins
+dist/
+artifacts/
+*.zip
+
+# Test output and Playwright login state
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+coverage/
+
+# Caches and logs
+.eslintcache
+*.log
+logs/
+
+# Environment and secrets
+.env
+.env.*
+
+# AI coding assistants
+.claude/
+.codex/
+.gemini/
+.cursor/
+.playwright-mcp/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
